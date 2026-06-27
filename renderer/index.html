@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄时钟 - Pomodoro Timer</title>
+  <!-- INLINE_CSS -->
+</head>
+<body class="mode-work state-idle">
+
+  <!-- ── Mode badge ── -->
+  <div class="mode-badge" id="mode-badge">
+    <span class="mode-icon" id="mode-icon">🍅</span>
+    <span class="mode-label" id="mode-label">专注</span>
+  </div>
+
+  <!-- ── Circular timer ── -->
+  <div class="timer-ring-container">
+    <svg class="timer-ring" viewBox="0 0 280 280" id="timer-ring-svg">
+      <!-- Background track -->
+      <circle
+        class="ring-bg"
+        cx="140" cy="140" r="120"
+        fill="none"
+        stroke="var(--ring-bg)"
+        stroke-width="10"
+      />
+      <!-- Progress arc -->
+      <circle
+        class="ring-progress"
+        id="ring-progress"
+        cx="140" cy="140" r="120"
+        fill="none"
+        stroke="var(--accent-color)"
+        stroke-width="10"
+        stroke-linecap="round"
+        stroke-dasharray="753.98"
+        stroke-dashoffset="0"
+        transform="rotate(-90 140 140)"
+      />
+    </svg>
+    <!-- Timer text overlay -->
+    <div class="timer-text" id="timer-display">25:00</div>
+  </div>
+
+  <!-- ── Session dots ── -->
+  <div class="session-dots" id="session-dots">
+    <span class="dot" data-index="0"></span>
+    <span class="dot" data-index="1"></span>
+    <span class="dot" data-index="2"></span>
+    <span class="dot" data-index="3"></span>
+  </div>
+
+  <!-- ── Control buttons ── -->
+  <div class="controls">
+    <button class="ctrl-btn" id="btn-reset" title="重置 (R)" aria-label="Reset">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"/>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn btn-play" id="btn-start-pause" title="开始 / 暂停 (Space)" aria-label="Start/Pause">
+      <!-- Play icon -->
+      <svg class="icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="6,3 20,12 6,21"/>
+      </svg>
+      <!-- Pause icon -->
+      <svg class="icon-pause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="5" y="4" width="5" height="16" rx="1"/>
+        <rect x="14" y="4" width="5" height="16" rx="1"/>
+      </svg>
+    </button>
+
+    <button class="ctrl-btn" id="btn-skip" title="跳过 (S)" aria-label="Skip">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 4 15 12 5 20 5 4"/>
+        <line x1="19" y1="5" x2="19" y2="19"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── Keyboard hints ── -->
+  <div class="keyboard-hints">
+    <span><kbd>Space</kbd> 开始/暂停</span>
+    <span><kbd>R</kbd> 重置</span>
+    <span><kbd>S</kbd> 跳过</span>
+  </div>
+
+  <!-- ── Scripts ── -->
+  <!-- INLINE_TIMER_JS -->
+  <!-- INLINE_RENDERER_JS -->
+</body>
+</html>

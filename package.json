@@ -1,0 +1,18 @@
+{
+  "name": "pomodoro-timer",
+  "version": "1.0.0",
+  "description": "Desktop Pomodoro Timer - 番茄时钟",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "productivity"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.7.5"
+  }
+}
